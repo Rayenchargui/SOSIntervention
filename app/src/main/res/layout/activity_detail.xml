@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auteur : Louay -->
+<!-- el fiche mta3 el expert : rang, icone, esm, specialite, infos, w 3 boutons -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="#FFFFFF"
+    android:paddingLeft="20dp"
+    android:paddingTop="48dp"
+    android:paddingRight="20dp"
+    android:paddingBottom="16dp">
+
+    <!-- el rang fel liste (Intervenant n°4 sur 12) -->
+    <TextView
+        android:id="@+id/tv_rang_ab"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"
+        android:textColor="#1976D2"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!-- icone mta3 el specialite -->
+    <ImageView
+        android:id="@+id/img_icone_detail_ab"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:layout_marginTop="16dp" />
+
+    <!-- esm el expert w el specialite -->
+    <TextView
+        android:id="@+id/tv_nom_detail_ab"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textAlignment="center"
+        android:textColor="#000000"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_specialite_detail_ab"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"
+        android:textColor="#555555"
+        android:textSize="16sp" />
+
+    <!-- cadre fih les infos : tarif, disponibilite, telephone, email -->
+    <LinearLayout
+        android:id="@+id/ll_infos_ab"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:background="@drawable/border_gris">
+
+        <TextView
+            android:id="@+id/tv_tarif_detail_ab"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#000000"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tv_dispo_detail_ab"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#000000"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tv_tel_detail_ab"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#000000"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tv_email_detail_ab"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#000000"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- bouton Appeler : yet7al el composeur -->
+    <Button
+        android:id="@+id/btn_appeler_ab"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="#2E7D32"
+        android:text="Appeler"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:onClick="appeler" />
+
+    <!-- bouton Localiser : yet7al el carte -->
+    <Button
+        android:id="@+id/btn_localiser_ab"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="#1976D2"
+        android:text="Localiser"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:onClick="localiser" />
+
+    <!-- bouton Demander un devis : yet7al les messages -->
+    <Button
+        android:id="@+id/btn_devis_ab"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="#EF6C00"
+        android:text="Demander un devis"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:onClick="demanderDevis" />
+
+</LinearLayout>

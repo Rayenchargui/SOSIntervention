@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auteur : Rayen -->
+<!-- nafs el ids mta3 item_expert.xml. hedhi el ligne mta3 el expert indisponible W tarif akther men 50 -->
+<!-- fond gris clair + tarif a7mer + trait a7mer fi west el tarif (bech yban mchatteb) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="#D3D3D3"
+    android:padding="10dp">
+
+    <ImageView
+        android:id="@+id/img_icone_ab"
+        android:layout_width="48dp"
+        android:layout_height="48dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginLeft="12dp">
+
+        <TextView
+            android:id="@+id/tv_nom_ab"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#000000"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_specialite_ab"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#555555"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- RelativeLayout bech nhottou el trait fo9 el tarif -->
+    <RelativeLayout
+        android:layout_width="58dp"
+        android:layout_height="wrap_content">
+
+        <!-- el tarif bel a7mer -->
+        <TextView
+            android:id="@+id/tv_tarif_ab"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAlignment="center"
+            android:textColor="#FF0000"
+            android:textSize="14sp" />
+
+        <!-- trait a7mer rfi3 fi west el tarif (ta2theer el chatb) -->
+        <TextView
+            android:id="@+id/tv_barre_ab"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_centerVertical="true"
+            android:background="#FF0000"
+            android:text="" />
+    </RelativeLayout>
+
+    <ImageView
+        android:id="@+id/img_pastille_ab"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_marginLeft="10dp" />
+
+</LinearLayout>
