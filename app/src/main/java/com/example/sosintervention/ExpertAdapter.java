@@ -1,64 +1,68 @@
 package com.example.sosintervention;
 
 import android.app.Activity;
-import android.graphics.Color;
-import android.graphics.Paint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
+
 import java.util.ArrayList;
 
-// Auteur : Rayen
+// had el classe heya el adapter mta3 el ListView, tewres men ArrayAdapter (kima MyAdapter fel TP3)
 public class ExpertAdapter extends ArrayAdapter<Expert> {
-    private Activity context;
 
-    // Constructeur bech n3addiw el context wel liste mta3 les experts
-    public ExpertAdapter(Activity c, ArrayList<Expert> liste) {
-        super(c, R.layout.item_expert, liste);
+    // el activity eli fiha el ListView (nest7a9ouha bech na3mlou inflate)
+    Activity context;
+    // el liste mta3 les experts eli bech yetaffichiw
+    ArrayList<Expert> items;
+
+    // constructeur : nb3thou lel super el layout mta3 el ligne w el liste (kima TP3)
+    ExpertAdapter(Activity c, ArrayList<Expert> a) {
+        super(c, R.layout.item_expert, a);
         this.context = c;
+        this.items = a;
     }
 
+    // getView tet3ayet mara l kol ligne fel ListView
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
-        // inflate lel item (kima MyAdapter mta3 TP3)
+        // na7dhrou el inflater bech nbniw el ligne men el XML
         LayoutInflater i = context.getLayoutInflater();
-        View element = i.inflate(R.layout.item_expert, null);
 
-        // njibou l'expert eli fel position hedhi
-        Expert e = getItem(position);
+        // njibou el expert mta3 el position hedhi
+        Expert e = items.get(position);
 
-        // nlinkiw les composants mta3 el XML
-        ImageView icone = element.findViewById(R.id.img_icone_ab);
-        TextView nom = element.findViewById(R.id.tv_nom_ab);
-        TextView specialite = element.findViewById(R.id.tv_specialite_ab);
-        TextView tarif = element.findViewById(R.id.tv_tarif_ab);
-        ImageView pastille = element.findViewById(R.id.img_pastille_ab);
+        // el 9a3da : ken el expert mouch disponible W tarif mte3ou akther men 50 (strictement)
+        // nesta3mlou layout gris (fond gris + tarif a7mer mchatteb), sinon el layout el 3adi
+        View element;
+        if (!e.isEstDisponible() && e.getTarifHoraire() > 50)
+            element = i.inflate(R.layout.item_expert_gris, null);
+        else
+            element = i.inflate(R.layout.item_expert, null);
 
-        // n3abbiw les données mta3 kol expert fel ligne mta3ou
-        icone.setBackgroundResource(e.getIconeResId());
+        // nlinkiw les composants mta3 el XML bel ids mte3hom
+        ImageView icone = (ImageView) element.findViewById(R.id.img_icone_ab);
+        TextView nom = (TextView) element.findViewById(R.id.tv_nom_ab);
+        TextView specialite = (TextView) element.findViewById(R.id.tv_specialite_ab);
+        TextView tarif = (TextView) element.findViewById(R.id.tv_tarif_ab);
+        ImageView pastille = (ImageView) element.findViewById(R.id.img_pastille_ab);
+
+        // n3abbiw les données mta3 el expert fel ligne
+        icone.setImageResource(e.getIconeResId());
         nom.setText(e.getNom());
         specialite.setText(e.getSpecialite());
+        // el tarif yetkteb b format "45 DT/h" men strings.xml
         tarif.setText(context.getString(R.string.tarif_format, e.getTarifHoraire()));
 
-        // pastille verte ken disponible, sinon rouge
-        if (e.isEstDisponible()) {
-            pastille.setBackgroundResource(R.drawable.pastille_verte);
-        } else {
-            pastille.setBackgroundResource(R.drawable.pastille_rouge);
-        }
+        // pastille khadhra ken disponible, sinon 7amra (kima if/else mta3 TP3)
+        if (e.isEstDisponible())
+            pastille.setImageResource(R.drawable.pastille_verte);
+        else
+            pastille.setImageResource(R.drawable.pastille_rouge);
 
-        // regle : indisponible W tarif akther men 50 => fond gris + tarif bel a7mer w mchatteb
-        if (!e.isEstDisponible() && e.getTarifHoraire() > 50) {
-            element.setBackgroundColor(Color.LTGRAY);
-            tarif.setTextColor(Color.RED);
-            // hedhi bech nchattbou el ktiba mta3 el tarif
-            tarif.setPaintFlags(tarif.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-        }
-
-        // nrajj3ou el vue kamla
+        // nrajj3ou el ligne jehza
         return element;
     }
 }

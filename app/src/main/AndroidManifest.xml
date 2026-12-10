@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Android 11+ : bech resolveActivity yal9a el applications (appel, carte, sms) -->
     <queries>
         <intent>
             <action android:name="android.intent.action.DIAL" />
@@ -12,7 +13,7 @@
         </intent>
         <intent>
             <action android:name="android.intent.action.SENDTO" />
-            <data android:scheme="mailto" />
+            <data android:scheme="smsto" />
         </intent>
     </queries>
 
@@ -26,6 +27,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SOSIntervention">
 
+        <!-- el activity el loula (el annuaire) : hiya eli tet7al ki nlanci el app -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -37,6 +39,7 @@
             </intent-filter>
         </activity>
 
+        <!-- el activity ethenia (fiche mta3 el expert) lazem tetsajjel houni -->
         <activity android:name=".DetailActivity" />
 
     </application>

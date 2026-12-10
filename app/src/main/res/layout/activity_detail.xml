@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-
+<!-- Auteur : Louay -->
+<!-- el fiche mta3 el expert : rang, icone, esm, specialite, infos, w 3 boutons -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:gravity="center_horizontal"
     android:background="#FFFFFF"
     android:paddingLeft="20dp"
     android:paddingTop="48dp"
     android:paddingRight="20dp"
     android:paddingBottom="16dp">
 
+    <!-- el rang fel liste (Intervenant n°4 sur 12) -->
     <TextView
         android:id="@+id/tv_rang_ab"
         android:layout_width="match_parent"
@@ -19,13 +22,14 @@
         android:textSize="16sp"
         android:textStyle="bold" />
 
+    <!-- icone mta3 el specialite -->
     <ImageView
         android:id="@+id/img_icone_detail_ab"
         android:layout_width="96dp"
         android:layout_height="96dp"
-        android:layout_gravity="center_horizontal"
         android:layout_marginTop="16dp" />
 
+    <!-- esm el expert w el specialite -->
     <TextView
         android:id="@+id/tv_nom_detail_ab"
         android:layout_width="match_parent"
@@ -44,6 +48,7 @@
         android:textColor="#555555"
         android:textSize="16sp" />
 
+    <!-- cadre fih les infos : tarif, disponibilite, telephone, email -->
     <LinearLayout
         android:id="@+id/ll_infos_ab"
         android:layout_width="match_parent"
@@ -85,6 +90,7 @@
             android:textSize="16sp" />
     </LinearLayout>
 
+    <!-- bouton Appeler : yet7al el composeur -->
     <Button
         android:id="@+id/btn_appeler_ab"
         android:layout_width="match_parent"
@@ -96,6 +102,7 @@
         android:textStyle="bold"
         android:onClick="appeler" />
 
+    <!-- bouton Localiser : yet7al el carte -->
     <Button
         android:id="@+id/btn_localiser_ab"
         android:layout_width="match_parent"
@@ -107,6 +114,7 @@
         android:textStyle="bold"
         android:onClick="localiser" />
 
+    <!-- bouton Demander un devis : yet7al les messages -->
     <Button
         android:id="@+id/btn_devis_ab"
         android:layout_width="match_parent"

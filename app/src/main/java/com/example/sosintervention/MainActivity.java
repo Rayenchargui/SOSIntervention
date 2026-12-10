@@ -121,7 +121,6 @@ public class MainActivity extends AppCompatActivity {
 
             if (okDispo && okSpec) {
                 listeAffichee.add(e);
-            }
         }
         // n9ou lel adapter belli el liste tbaddlet bech y3awed yersem el ListView
         adapter.notifyDataSetChanged();
