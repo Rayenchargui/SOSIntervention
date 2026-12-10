@@ -4,8 +4,10 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.ListView;
+import android.widget.Spinner;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -14,6 +16,7 @@ import java.util.ArrayList;
 // el activity el loula : el annuaire mta3 les experts
 public class MainActivity extends AppCompatActivity {
     CheckBox cbDispo;
+    Spinner spSpecialite;
     ListView lv;
     ExpertAdapter adapter;
 
@@ -21,13 +24,17 @@ public class MainActivity extends AppCompatActivity {
     ArrayList<Expert> tousLesExperts = new ArrayList<Expert>();
     ArrayList<Expert> listeAffichee = new ArrayList<Expert>();
 
+    // el specialite eli mokhtara fel Spinner
+    String specialiteChoisie = "Toutes les spécialités";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // nlinkiw el CheckBox w el ListView mel XML
+        // nlinkiw el CheckBox, el Spinner w el ListView mel XML
         cbDispo = (CheckBox) findViewById(R.id.cb_dispo_ab);
+        spSpecialite = (Spinner) findViewById(R.id.sp_specialite_ab);
         lv = (ListView) findViewById(R.id.lv_experts_ab);
 
         // n3abbiw el liste el kamla w ncopiwha fel liste affichée
@@ -38,6 +45,34 @@ public class MainActivity extends AppCompatActivity {
         // el adapter yetkawen mara barka (ma n3awedch new ExpertAdapter)
         adapter = new ExpertAdapter(this, listeAffichee);
         lv.setAdapter(adapter);
+
+        // n3abbiw el Spinner bel specialites el kol
+        String[] specialites = {
+                "Toutes les spécialités",
+                "Réparateur machines à café",
+                "Serrurier",
+                "Plombier",
+                "Technicien télécom",
+                "Électricien",
+                "Technicien climatisation"
+        };
+        ArrayAdapter<String> spAdapter = new ArrayAdapter<String>(
+                this, android.R.layout.simple_spinner_item, specialites);
+        spAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spSpecialite.setAdapter(spAdapter);
+
+        // ki el user ybaddel el specialite fel Spinner, n3aytou lel filtre
+        spSpecialite.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                specialiteChoisie = specialites[position];
+                appliquerFiltres();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
 
         // ki el user yenzel 3la ligne fel ListView (kima TP3)
         lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -70,14 +105,21 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // android:onClick mta3 el CheckBox : na3mlou refresh lel adapter el mawjoud
+    // android:onClick mta3 el CheckBox : n3aytou lel methode mta3 el filtrage
     public void filtrer(View v) {
-        // nfarghou el liste affichée bech n3awdou n3abbiwha selon el filtre
+        appliquerFiltres();
+    }
+
+    // nfiltriw 7asb el CheckBox w el Spinner ma3a ba3dhom (sans re-instancier l'adapter)
+    private void appliquerFiltres() {
         listeAffichee.clear();
         for (int i = 0; i < tousLesExperts.size(); i++) {
             Expert e = tousLesExperts.get(i);
-            // ken el CheckBox mouch cochée n7ottou el kol, sinon ken eli disponible
-            if (!cbDispo.isChecked() || e.isEstDisponible())
+            boolean okDispo = !cbDispo.isChecked() || e.isEstDisponible();
+            boolean okSpec = specialiteChoisie.equals("Toutes les spécialités")
+                    || e.getSpecialite().equals(specialiteChoisie);
+
+            if (okDispo && okSpec) {
                 listeAffichee.add(e);
         }
         // n9ou lel adapter belli el liste tbaddlet bech y3awed yersem el ListView
