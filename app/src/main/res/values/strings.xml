@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">SOSIntervention</string>
+    <string name="app_name">SOS Intervention</string>
+    <string name="tarif_format">%1$.0f DT/h</string>
+    <string name="rang_format">Intervenant n°%1$d sur %2$d</string>
 </resources>
